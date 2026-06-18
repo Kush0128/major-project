@@ -1,0 +1,100 @@
+<% layout("/layouts/boilerplate.ejs") %>
+    <div class="row mt-3">
+        <div class="col-12 col-md-8 offset-md-2">
+            <h2>
+                <%= listing.title %>
+            </h2>
+        </div>
+        <div class="col-12 col-md-8 offset-md-2">
+            <div class="card listing-card">
+                <img src="<%= listing.image.url %>" class="card-img-top " alt="<%= listing.image.filename %>" style="height: 25rem;">
+                <div class="card-body">
+                    <b><i>
+                            <p class="card-text">Title :<%= listing.title %>
+                            </p>
+                        </i>
+                    </b>
+                    <p class="card-text">Description : <%= listing.description %>
+                    </p>
+                    <p class="card-text">Price : &#8377 <%= listing.price.toLocaleString("en-IN") %>
+                    </p>
+                    <p class="card-text">Country : <%= listing.country %>
+                    </p>
+                    <p class="card-text">Location : <%= listing.location %>
+                    </p>
+
+
+                    <div class="d-flex">
+                        <a class="btn btn-danger me-2" style="width: 50%;"
+                            href="/listings/<%= listing._id %>/edit">Edit</a>
+                        <form method="post" action="/listings/<%= listing._id %>?_method=DELETE" style="width: 50%;">
+                            <button class="btn btn-danger w-100">Delete</button>
+                        </form>
+                    </div>
+                    <br>
+                    <hr>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-8 offset-md-2 mt-3">
+            <h4>Leave a Review</h4>
+            <br>
+
+            <form method="post" action="/listings/<%= listing._id %>/reviews" class="needs-validation" novalidate>
+
+                <div class="mb-3">
+                    <label for="rating" class="form-label">Rating</label>
+                    <input type="range" min="1" max="5" name="review[rating]" id="rating" class="form-range">
+                    <div class="invalid-feedback">choose the valid rating</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="comment" class="form-label">Comment</label>
+                    <textarea name="review[comment]" rows="5" class="form-control" required></textarea>
+                    <div class="invalid-feedback">Enter Comment properly</div>
+
+                </div>
+
+                <button class="btn btn-outline-danger mb-3">Submit</button>
+            </form>
+            <hr>
+
+            <p><b>All Review</b></p>
+            <% for(review of listing.reviews){ %>
+                <div class="card  mb-3">
+
+                    <div class="card-body mb-3">
+
+
+                        <h5 class="card-title">Username</h5>
+                        <div class="stars">
+                            <% for (let i=1; i <=5; i++) { %>
+                                <% if (i <=review.rating) { %>
+                                    <i class="fas fa-star" style="color: gold;"></i>
+                                    <% } else { %>
+                                        <i class="far fa-star" style="color: gold;"></i>
+                                        <% } %>
+                                            <% } %>
+                        </div>
+
+                        <p class="card-text">
+                            <%= review.comment %>
+                        </p>
+
+                        <form method="post" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"><button class="btn btn-outline-danger mb-3">Delete</button></form>
+                        
+                    </div>
+                </div>
+                <% } %>
+
+
+
+
+
+
+
+        </div>
+
+    </div>

@@ -1,0 +1,14 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+    <div class="bg-light d-flex align-items-center justify-content-center vh-100">
+        <div class="card shadow-lg border-0 text-center" style="max-width: 500px; width: 100%;">
+            <div class="card-body">
+                <h1 class="display-5 text-danger">Error <%= err.statusCode %>
+                </h1>
+                <p class="lead text-muted">
+                    <%= err.message %>
+                </p>
+                <a href="/" class="btn btn-primary mt-3">Go Back Home</a>
+            </div>
+        </div>
+    </div>
